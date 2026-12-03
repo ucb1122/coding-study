@@ -1,6 +1,5 @@
-package com.main;
+package com.main.level16;
 
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class Main_4 {

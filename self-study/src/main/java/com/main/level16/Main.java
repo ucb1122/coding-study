@@ -1,6 +1,6 @@
-package com.main;
+package com.main.level16;
 
-import java.util.*;
+import java.util.Scanner;
 
 public class Main {
 

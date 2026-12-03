@@ -1,4 +1,4 @@
-package com.main;
+package com.main.level16;
 
 import java.util.Scanner;
 
