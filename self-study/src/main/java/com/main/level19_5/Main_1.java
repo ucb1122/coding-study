@@ -1,12 +1,28 @@
 package com.main.level19_5;
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Main_1 {
 
-    public static void main(String[] args) {
+    static int a;
+    static int b;
+    static Scanner sc = new Scanner(System.in);
 
-        Scanner sc = new Scanner(System.in);
+    public static void main(String[] args) {
+        BBQ(a, b);
+    }
+
+    public static void BBQ(int a, int b) {
+        int[] arr = new int[5];
+        for (int i = 0; i < 5; i++) {
+            int n = sc.nextInt();
+            arr[i] = n;
+        }
+
+        Arrays.sort(arr);
+        System.out.println("a="+ arr[4]);
+        System.out.print("b="+ arr[0]);
     }
 }
 

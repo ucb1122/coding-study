@@ -1,12 +1,13 @@
-package com.main.level20_5;
+package com.main.level20;
 
 import java.util.Scanner;
 
 public class Main_4 {
 
+    static Scanner sc = new Scanner(System.in);
+
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
     }
 }
 
