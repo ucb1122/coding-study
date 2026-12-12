@@ -4,9 +4,19 @@ import java.util.Scanner;
 
 public class Main_1 {
 
-    public static void main(String[] args) {
+    static Scanner sc = new Scanner(System.in);
 
-        Scanner sc = new Scanner(System.in);
+    static int n = 0;
+    public static void main(String[] args) {
+    bbq();
+    }
+
+    public static void bbq() {
+        if(n==4) {
+            return;
+        }
+        n++;
+        bbq();
     }
 }
 

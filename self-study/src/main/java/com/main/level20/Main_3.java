@@ -2,12 +2,27 @@ package com.main.level20;
 
 import java.util.Scanner;
 
-public class Main_2 {
+public class Main_3 {
 
     static Scanner sc = new Scanner(System.in);
-
+    static int[] arr = new int[6];
+    static int x = 0;
     public static void main(String[] args) {
+        for (int i = 0; i < 6; i++) {
+            arr[i]= sc.nextInt();
+        }
+        recursion();
+    }
+    public static void recursion() {
+        System.out.println(arr[x]);
 
+        if(x == 5) {
+            return;
+        }
+        x++;
+        recursion();
+        x--;
+        System.out.println(arr[x]);
     }
 }
 
