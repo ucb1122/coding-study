@@ -16,6 +16,10 @@ public class Main_9 {
     static int col = arr.length;
     static int row = arr[0].length;
 
+    static int maxSum = 0;
+    static int maxX = 0;
+    static int maxY = 0;
+
     public static void main(String[] args) {
         int y = sc.nextInt();
         int x = sc.nextInt();
@@ -23,15 +27,39 @@ public class Main_9 {
         for (int i = 0; i < col; i++) {
             for (int j = 0; j < row; j++) {
 
-                int nx = x;
-                int ny = y;
-
+                maxSum(i, j, y, x);
             }
+
+        }
+        System.out.println("(" + maxY + "," + maxX + ")");
+    }
+
+    public static void maxSum(int ny, int nx, int y, int x) {
+        int sum = 0;
+        int gy = ny + y;
+        int gx = nx + x;
+
+        if(gy > col || gx > row) {
+            return;
+        }
+
+        for (int i = ny; i < gy; i++) {
+            for (int j = nx; j < gx; j++) {
+                if(i < 0 || i >= col || j < 0 || j >= row) {
+                    continue;
+                }
+                sum += arr[i][j];
+            }
+        }
+        if (maxSum < sum) {
+            maxSum = sum;
+            maxY = ny;
+            maxX = nx;
         }
     }
 }
 
-// 1.이해 00:00
-// 2.설계 00:00
-// 3.구현 00:00
-// 4.테스트 00:00
+// 1.이해 13:00
+// 2.설계 16:30
+// 3.구현 40:58
+// 4.테스트 46:03
