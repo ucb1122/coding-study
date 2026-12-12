@@ -1,4 +1,4 @@
-package com.main.level20;
+package com.main.level20_5;
 
 import java.util.Scanner;
 
@@ -6,8 +6,28 @@ public class Main_9 {
 
     static Scanner sc = new Scanner(System.in);
 
-    public static void main(String[] args) {
+    static int[][] arr = {
+            {3, 5, 4, 2, 5},
+            {3, 3, 3, 2, 1},
+            {3, 2, 6, 7, 8},
+            {9, 1, 1, 3, 2}
+    };
 
+    static int col = arr.length;
+    static int row = arr[0].length;
+
+    public static void main(String[] args) {
+        int y = sc.nextInt();
+        int x = sc.nextInt();
+
+        for (int i = 0; i < col; i++) {
+            for (int j = 0; j < row; j++) {
+
+                int nx = x;
+                int ny = y;
+
+            }
+        }
     }
 }
 

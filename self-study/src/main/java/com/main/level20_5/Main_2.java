@@ -1,4 +1,4 @@
-package com.main.level20;
+package com.main.level20_5;
 
 import java.util.Scanner;
 
@@ -7,7 +7,15 @@ public class Main_2 {
     static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
+        String str = sc.next();
+        int len = str.length();
 
+        for (int start = len - 1; start >= 0; start--) {
+            for (int idx = start; idx < len; idx++) {
+                System.out.print(str.charAt(idx));
+            }
+            System.out.println();
+        }
     }
 }
 

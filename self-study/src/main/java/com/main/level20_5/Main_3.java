@@ -1,4 +1,4 @@
-package com.main.level20;
+package com.main.level20_5;
 
 import java.util.Scanner;
 
@@ -8,6 +8,13 @@ public class Main_3 {
 
     public static void main(String[] args) {
 
+        String str = sc.next();
+        int len = str.length();
+
+        String s1 = str.substring(0, len/2);
+        String s2 = str.substring(len/2, len);
+
+        System.out.println(s1.equals(s2)?"동일한문장":"다른문장");
     }
 }
 
