@@ -1,8 +1,6 @@
 package com.main;
 
-import java.util.Arrays;
-
-public class P2 {
+public class P3 {
 
     static int[][] arr = {
             {4, 5, 1, 9},
@@ -13,28 +11,26 @@ public class P2 {
     static int[] path = new int[3];
 
     public static void main(String[] args) {
-        run(0);
+        run(0, 0);
     }
 
-    public static void run(int lev) {
+    public static void run(int lev, int sum) {
         if(lev == 3) {
-             sum(lev);
+             sum(lev, sum);
             return;
         }
 
         for (int i = 0; i < 4; i++) {
             path[lev] = arr[lev][i] ;
-            run(lev + 1);
+            run(lev + 1, sum + arr[lev][i]);
             path[lev] = 0;
         }
     }
 
-    public static void sum(int lev) {
-        int sum = 0;
+    public static void sum(int lev, int sum) {
         for (int i = 0; i < lev; i++) {
-            sum += path[i];
-            System.out.println(path[i]);
+            System.out.print(path[i] + " ");
         }
-        System.out.println(sum);
+        System.out.println( " = " + sum);
     }
 }

@@ -1,36 +1,43 @@
 package com.main;
 
-public class P3 {
+public class P4 {
 
     static int[][] arr = {
-            {4, 5, 1, 9},
-            {9, 5, 3, 3},
-            {4, 4, 5, 6}
+            {1, 3, -5},
+            {-8, 3, 4},
+            {-2, -5, -9},
+            {5, 5, 4}
     };
 
-    static int[] path = new int[3];
+    static int[] path = new int[4];
+    static int maxNum = Integer.MIN_VALUE;
 
     public static void main(String[] args) {
-        run(0, 0);
+        run(0, 1);
+        System.out.println(maxNum);
     }
 
-    public static void run(int lev, int sum) {
-        if(lev == 3) {
-             sum(lev, sum);
+    public static void run(int lev, int pro) {
+        if(lev == 4) {
+            pro(lev, pro);
             return;
         }
 
-        for (int i = 0; i < 4; i++) {
-            path[lev] = arr[lev][i] ;
-            run(lev + 1, sum + arr[lev][i]);
+        for (int i = 0; i < 3; i++) {
+            path[lev] = arr[lev][i];
+            run(lev + 1, pro * arr[lev][i]);
             path[lev] = 0;
         }
     }
 
-    public static void sum(int lev, int sum) {
-        for (int i = 0; i < lev; i++) {
+    public static void pro(int lev, int pro) {
+        for (int i = 0; i < lev ; i++) {
             System.out.print(path[i] + " ");
         }
-        System.out.println( " = " + sum);
+
+        if(pro > maxNum) {
+            maxNum  = pro;
+        }
+        System.out.println( " = " + pro);
     }
 }

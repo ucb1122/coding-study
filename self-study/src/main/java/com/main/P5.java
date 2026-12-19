@@ -1,43 +1,32 @@
 package com.main;
 
-public class P4 {
+public class P5 {
 
-    static int[][] arr = {
-            {1, 3, -5},
-            {-7, 3, 4},
-            {-2, -5, -9},
-            {5, 5, 4}
-    };
+    static int[] arr = {1, 4, 3, 6, -3};
 
-    static int[] path = new int[4];
-    static int maxNum = Integer.MIN_VALUE;
+    static int[] path = new int[3];
+    static int answer = 12;
 
     public static void main(String[] args) {
-        run(0, 1);
-        System.out.println(maxNum);
+        run(0, 0);
     }
 
-    public static void run(int lev, int pro) {
-        if(lev == 4) {
-            pro(lev, pro);
+    public static void run(int lev, int sum) {
+        if(lev == 3) {
+            if(sum == answer) {
+                System.out.print(path[0] + " " + path[1] + " " + path[2] + " = " + sum + " ");
+                System.out.println("O");
+            } else {
+                System.out.print(path[0] + " " + path[1] + " " + path[2] + " = " + sum + " ");
+                System.out.println("x");
+            }
             return;
         }
 
-        for (int i = 0; i < 3; i++) {
-            path[lev] = arr[lev][i];
-            run(lev + 1, pro * arr[lev][i]);
+        for (int i = 0; i < 5; i++) {
+            path[lev] = arr[i];
+            run(lev + 1, sum + arr[i]);
             path[lev] = 0;
         }
-    }
-
-    public static void pro(int lev, int pro) {
-        for (int i = 0; i < lev ; i++) {
-            System.out.print(path[i] + " ");
-        }
-
-        if(pro > maxNum) {
-            maxNum  = pro;
-        }
-        System.out.println( " = " + pro);
     }
 }
